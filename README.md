@@ -2,6 +2,7 @@
 
 一个使用 **React 19 + Ant Design 6 + React Router 7 + Vite** 构建的博客系统前端应用，数据通过 **mockAPI** 在线 REST 接口读写，完成用户管理、文章管理、归档统计等博客核心业务流程。
 
+> 源码仓库：https://github.com/wu0tong/react_homework_for_school  
 > 线上访问地址：https://rainbow-jelly-c2fef0.netlify.app  
 > 演示账号：管理员 `teacher / demo123456`；普通用户 `demo_student / demo123456`
 
