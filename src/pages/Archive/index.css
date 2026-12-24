@@ -1,0 +1,82 @@
+.archive-page {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.archive-main-card {
+  border-radius: 8px;
+}
+
+.archive-title.ant-typography {
+  text-align: center;
+  margin: 0 0 26px;
+  font-size: 28px;
+}
+
+.archive-timeline {
+  margin-top: 4px;
+  padding-left: 6px;
+}
+
+.archive-timeline .ant-timeline-item-content {
+  margin-inline-start: 34px;
+}
+
+.archive-month-card {
+  border-radius: 6px;
+}
+
+.archive-month-card .ant-card-head {
+  min-height: 44px;
+  background: #fafafa;
+}
+
+.archive-month-card .ant-card-head-title {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--text-color);
+}
+
+.archive-stats {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  scroll-margin-top: 84px;
+}
+
+.archive-stats-title.ant-typography {
+  margin: 6px 0 0;
+}
+
+.archive-stat-card,
+.archive-chart-card {
+  border-radius: 8px;
+}
+
+.archive-category-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.archive-category-tag {
+  font-size: 13px;
+  padding: 4px 12px;
+  border-radius: 8px;
+  margin-inline-end: 0;
+}
+
+@media (max-width: 640px) {
+  .archive-main-card .ant-card-body {
+    padding: 18px 14px 10px !important;
+  }
+
+  .archive-timeline .ant-timeline-item-content {
+    margin-inline-start: 22px;
+  }
+
+  .archive-month-card .ant-card-body {
+    padding: 12px 14px 2px !important;
+  }
+}

@@ -1,0 +1,36 @@
+[
+  {
+    "id": "1",
+    "username": "teacher",
+    "password": "demo123456",
+    "aboutInfo": {
+      "name": "老师",
+      "avatar": "https://tu.tuhenmei.com/zb_users/upload/2023-06-202306131686617233591030.jpg",
+      "intro": "React 课程演示账号",
+      "details": "欢迎来到我的博客！这是用于期末演示的账号，负责管理与批阅文章。",
+      "email": "teacher@gmail.com",
+      "techStack": "React / Ant Design / 前端工程化",
+      "interests": "前端开发、教学、读书",
+      "github": "https://github.com/",
+      "linkedin": "#",
+      "personalHomepage": "#"
+    }
+  },
+  {
+    "id": "2",
+    "username": "demo_student",
+    "password": "demo123456",
+    "aboutInfo": {
+      "name": "演示同学",
+      "avatar": "https://avatars.githubusercontent.com/u/78365856",
+      "intro": "热爱前端的大二学生",
+      "details": "正在学习 React，希望把课程设计做成一个真正好用的博客。",
+      "email": "demo_student@example.com",
+      "techStack": "JavaScript / React / Vite",
+      "interests": "前端、摄影、篮球",
+      "github": "https://github.com/",
+      "linkedin": "#",
+      "personalHomepage": "#"
+    }
+  }
+]

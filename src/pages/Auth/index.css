@@ -1,0 +1,42 @@
+.auth-page {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 0 24px;
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 460px;
+  border-radius: 10px;
+  box-shadow: 0 4px 18px rgba(15, 35, 75, 0.08);
+}
+
+.auth-title.ant-typography {
+  text-align: center;
+  font-size: 28px;
+  margin: 0 0 10px;
+}
+
+.auth-tabs {
+  margin-bottom: 6px;
+}
+
+.auth-tabs .ant-tabs-nav {
+  margin-bottom: 18px;
+}
+
+.auth-tabs .ant-tabs-tab-btn {
+  min-width: 48px;
+  text-align: center;
+}
+
+@media (max-width: 520px) {
+  .auth-page {
+    padding: 20px 0 8px;
+  }
+
+  .auth-card {
+    max-width: 100%;
+  }
+}

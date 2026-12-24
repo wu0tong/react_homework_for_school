@@ -1,0 +1,30 @@
+{
+  "name": "my-blog-app",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "React 博客系统期末大作业(React 19 + Ant Design 6 + React Router 7 + Vite + mockAPI)",
+  "scripts": {
+    "start": "vite",
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview --port 4173",
+    "mock": "node tools/mock-server.mjs",
+    "seeds": "node tools/export-seeds.mjs"
+  },
+  "dependencies": {
+    "@ant-design/icons": "^6.0.0",
+    "antd": "^6.7.4",
+    "dayjs": "^1.11.13",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "react-markdown": "^10.1.0",
+    "react-router-dom": "^7.18.0",
+    "recharts": "^3.2.0",
+    "remark-gfm": "^4.0.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^6.1.1",
+    "vite": "^8.3.0"
+  }
+}

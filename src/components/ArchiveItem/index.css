@@ -1,0 +1,47 @@
+.archive-item {
+  padding: 4px 0 12px;
+}
+
+.archive-item:last-child {
+  padding-bottom: 2px;
+}
+
+.archive-item-title {
+  display: inline-block;
+  font-size: 17px;
+  font-weight: 500;
+  color: #1677ff;
+  margin-bottom: 6px;
+  line-height: 1.5;
+}
+
+.archive-item-title:hover {
+  color: #4096ff;
+}
+
+.archive-item-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+.archive-item-date {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+}
+
+.archive-item-tags {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.archive-item-tag {
+  margin-inline-end: 0;
+}

@@ -1,0 +1,33 @@
+.home-page {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.home-filter {
+  border-radius: 8px;
+}
+
+.home-filter-summary {
+  margin-top: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+.post-card-skeleton {
+  border-radius: 8px;
+}
+
+.home-empty {
+  border-radius: 8px;
+  padding: 24px 0;
+}
+
+.home-pagination {
+  display: flex;
+  justify-content: center;
+  padding: 4px 0 8px;
+}

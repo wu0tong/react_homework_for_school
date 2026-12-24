@@ -1,0 +1,108 @@
+[
+  {
+    "id": "1001",
+    "title": "React Hooks 入门：useState 与 useEffect 详解",
+    "author": "teacher",
+    "date": "2026-12-10 10:30:00",
+    "category": "React",
+    "tags": [
+      "React",
+      "Hooks"
+    ],
+    "summary": "从零理解 React 最常用的两个 Hook，掌握函数组件的状态管理与副作用处理，并给出博客项目中的真实用法。",
+    "content": "## 为什么需要 Hooks？\n\n在 React 16.8 之前，只有类组件才能管理状态。Hooks 让函数组件也能拥有状态和生命周期。\n\n### useState\n\n`useState` 返回一个状态值和更新函数：\n\n```jsx\nconst [count, setCount] = useState(0);\n```\n\n更新状态时不要直接修改原值，而是传入新值或基于旧值的函数：\n\n```jsx\nsetCount(count + 1);\nsetCount((prev) => prev + 1);\n```\n\n### useEffect\n\n`useEffect` 用来处理副作用，例如请求数据、订阅事件、操作 DOM：\n\n```jsx\nuseEffect(() => {\n  loadInitialData();\n}, []);\n```\n\n> 依赖数组为空表示只在组件挂载时执行一次；省略依赖数组则每次渲染都会执行。\n\n### 本博客中的用法\n\n- 登录状态保存在 `UserContext` 中，持久化到 localStorage\n- 文章列表在 `PostsContext` 中通过 `useEffect` 初始化读取\n- 发布、编辑、删除文章后同步更新状态，页面即时刷新\n\n合理使用 Hooks，可以让代码更简洁、逻辑更内聚。"
+  },
+  {
+    "id": "1002",
+    "title": "React Router 7 路由配置与权限守卫实战",
+    "author": "teacher",
+    "date": "2026-11-25 14:00:00",
+    "category": "React",
+    "tags": [
+      "React Router",
+      "权限控制"
+    ],
+    "summary": "介绍 BrowserRouter、Routes、Route、Navigate 的基本用法，以及如何实现未登录时重定向并回跳原页面的 PrivateRoute。",
+    "content": "## 路由的基本结构\n\n本项目使用 **React Router 7** 的声明式路由：\n\n```jsx\n<Routes>\n  <Route path=\"/\" element={<Home />} />\n  <Route path=\"/post/:id\" element={<PostDetail />} />\n  <Route path=\"/write\" element={<WritePost />} />\n  <Route path=\"/archive\" element={<Archive />} />\n  <Route path=\"/about\" element={<About />} />\n  <Route path=\"/auth\" element={<Auth />} />\n  <Route path=\"*\" element={<NotFound />} />\n</Routes>\n```\n\n## 路由守卫 PrivateRoute\n\n需要登录才能访问的页面，用 `PrivateRoute` 包裹：\n\n```jsx\nfunction PrivateRoute({ children }) {\n  const { user } = useUser();\n  const location = useLocation();\n  if (!user) {\n    return <Navigate to=\"/auth\" state={{ from: location }} replace />;\n  }\n  return children;\n}\n```\n\n登录成功后从 `location.state.from` 取出原访问地址，实现“重定向回原访问页面”：\n\n```jsx\nconst target = location.state?.from?.pathname || '/';\nnavigate(target, { replace: true });\n```\n\n## 小提示\n\n1. 刷新子页面出现 404，需要在托管平台配置 SPA 回退\n2. 详情页参数通过 `useParams()` 获取，注意类型是字符串\n3. 未登录用户直接输入 /write 会被跳转到登录页"
+  },
+  {
+    "id": "1003",
+    "title": "Ant Design 6 布局组件实战：打造响应式博客界面",
+    "author": "demo_student",
+    "date": "2026-11-08 09:15:00",
+    "category": "前端",
+    "tags": [
+      "Ant Design",
+      "响应式"
+    ],
+    "summary": "使用 Layout、Header、Content、Footer、Grid、Card 等组件搭建适配移动端与桌面端的博客界面。",
+    "content": "## 整体布局\n\n博客使用经典的“页眉 - 内容 - 页脚”布局：\n\n```jsx\n<Layout className=\"app-layout\">\n  <Header />\n  <Content>\n    <Outlet />\n  </Content>\n  <Footer />\n</Layout>\n```\n\n## 响应式栅格\n\n文章卡片列表使用 `Row` 与 `Col` 的断点配置：\n\n| 屏幕宽度 | 每行卡片数 |\n| --- | --- |\n| < 576px | 1 |\n| 576 ~ 992px | 2 |\n| >= 992px | 2 ~ 3 |\n\n```jsx\n<Row gutter={[16, 16]}>\n  {posts.map((post) => (\n    <Col xs={24} md={12} xl={8} key={post.id}>\n      <PostCard post={post} />\n    </Col>\n  ))}\n</Row>\n```\n\n## 暗色主题\n\n通过 `ConfigProvider` 的 `theme.algorithm` 切换 `defaultAlgorithm` 与 `darkAlgorithm`，并把选择结果保存在 localStorage 中。"
+  },
+  {
+    "id": "1004",
+    "title": "前端数据 Mock 的三种方案对比",
+    "author": "teacher",
+    "date": "2026-10-05 16:40:00",
+    "category": "工程实践",
+    "tags": [
+      "Mock",
+      "接口"
+    ],
+    "summary": "对比本地 JSON 文件、本地开发服务器与 mockAPI 在线接口三种方案，说明如何用 fetch 完成真实的 HTTP 请求。",
+    "content": "## 三种常见方案\n\n1. **本地 JSON / JS 对象**：实现最快，但没有真实网络请求，刷新后写入数据丢失\n2. **本地开发服务器**：可以做增删改查与持久化，但需要自己维护接口\n3. **mockAPI 在线接口**：自动提供 REST 接口，数据云端保存，适合课程演示\n\n## 本项目采用的方案\n\n本项目使用 **mockAPI** 提供的在线 REST 接口，`src/api/blogApi.js` 统一封装：\n\n```js\nexport function fetchPosts() {\n  return request('/posts');\n}\n\nexport function createPost(post) {\n  return request('/posts', {\n    method: 'POST',\n    body: JSON.stringify(post),\n  });\n}\n```\n\n## 检查链\n\n- GET /posts 返回数组\n- POST /posts 返回带云端 id 的对象\n- PUT /users/:id 返回更新后的用户\n\n> res.ok 只代表 HTTP 成功，还需要检查 tags 等字段类型是否正确。"
+  },
+  {
+    "id": "1005",
+    "title": "从零部署：把 React 博客发布到公网",
+    "author": "demo_student",
+    "date": "2026-09-18 11:20:00",
+    "category": "工程实践",
+    "tags": [
+      "部署",
+      "Vite"
+    ],
+    "summary": "打包构建 -> 上传 build 文件夹 -> 配置 SPA 路由回退 -> 线上验收，完整记录博客上线流程。",
+    "content": "## 构建\n\n```bash\nnpm run build\n```\n\n构建完成后会在项目根目录生成 `build/` 文件夹，里面是浏览器可以直接加载的 HTML、CSS 和 JS。\n\n## 上传\n\n- **Netlify**：把 build 文件夹拖到 Netlify Drop 区域\n- **Cloudflare Pages**：Pages → Direct Upload → 上传 build\n- **Qoder CN 站点**：用站点任务完成构建与发布\n\n## SPA 路由回退\n\n本项目使用 BrowserRouter，直接刷新 `/about` 时，托管服务器需要把请求交给 `index.html`：\n\n- Netlify：`public/_redirects` 中写入 `/* /index.html 200`\n- Cloudflare Pages：没有根级 404.html 时默认回退\n- 本地预览：`npx serve -s build`\n\n## 验收清单\n\n1. 线上地址在无痕窗口能打开\n2. 刷新 /about 不出现 404\n3. Network 中能看到 mockAPI 的请求\n4. 发布文章后 mockAPI 的 Data 页面出现新记录"
+  },
+  {
+    "id": "1006",
+    "title": "React 开发环境搭建：Node.js 与 Vite 入门",
+    "author": "teacher",
+    "date": "2026-08-22 08:00:00",
+    "category": "前端",
+    "tags": [
+      "Node.js",
+      "Vite",
+      "入门"
+    ],
+    "summary": "从安装 Node.js 到用 Vite 创建 React 项目，介绍 package.json、依赖安装与常用脚本。",
+    "content": "## 安装 Node.js\n\n从官网下载 LTS 版本，安装后在终端检查：\n\n```bash\nnode -v\nnpm -v\n```\n\n## 创建项目\n\n```bash\nnpm create vite@latest my-blog-app -- --template react\ncd my-blog-app\nnpm install\nnpm start\n```\n\n## 常用脚本\n\n| 命令 | 作用 |\n| --- | --- |\n| npm start | 启动开发服务器 |\n| npm run build | 打包到 build 目录 |\n| npm run preview | 本地预览构建产物 |\n\n## 目录结构\n\n- src/components：公共组件\n- src/pages：页面组件\n- src/api：接口与模拟数据\n- src/contexts：全局状态"
+  },
+  {
+    "id": "1007",
+    "title": "武汉美食打卡全攻略：在烟火气里吃透江湖味",
+    "author": "demo_student",
+    "date": "2025-12-26 15:53:42",
+    "category": "生活随笔",
+    "tags": [
+      "武汉",
+      "美食",
+      "攻略"
+    ],
+    "summary": "热干面的芝麻酱香、糊汤粉的鲜气、小龙虾的麻辣——从清晨“过早”到深夜排档，吃透武汉的专属味道。",
+    "content": "## 过早：唤醒清晨的碳水狂欢\n\n武汉的早晨，是从一碗**热干面**开始的。芝麻酱、萝卜丁、葱花、酸豆角，再配一碗蛋酒，简单又满足。\n\n- 热干面：蔡林记、罗氏热干面\n- 豆皮：老通城、三镇民生甜食馆\n- 糊汤粉：配油条是灵魂\n\n## 正餐：江湖气十足的鄂菜\n\n| 菜品 | 特点 | 推荐去处 |\n| --- | --- | --- |\n| 清蒸武昌鱼 | 鲜嫩清淡 | 湖锦酒楼 |\n| 排骨藕汤 | 粉糯拉丝 | 老妈蹄花 |\n| 油焖大虾 | 麻辣鲜香 | 靓靓蒸虾 |\n\n## 夜宵：江边的烟火气\n\n夏夜的排档里，小龙虾配冰啤酒，是武汉人的夏天。\n\n> 武汉的美食，从来都藏在市井烟火里。"
+  },
+  {
+    "id": "1008",
+    "title": "二分查找的边界问题：从循环不变量说起",
+    "author": "demo_student",
+    "date": "2025-11-03 20:10:00",
+    "category": "算法",
+    "tags": [
+      "算法",
+      "二分查找"
+    ],
+    "summary": "用循环不变量理解二分查找的区间定义，彻底解决 left < right 还是 left <= right 的困惑。",
+    "content": "## 两种区间写法\n\n### 左闭右闭 [left, right]\n\n```js\nfunction search(nums, target) {\n  let left = 0;\n  let right = nums.length - 1;\n  while (left <= right) {\n    const mid = left + ((right - left) >> 1);\n    if (nums[mid] === target) return mid;\n    if (nums[mid] < target) left = mid + 1;\n    else right = mid - 1;\n  }\n  return -1;\n}\n```\n\n### 左闭右开 [left, right)\n\n```js\nfunction search(nums, target) {\n  let left = 0;\n  let right = nums.length;\n  while (left < right) {\n    const mid = left + ((right - left) >> 1);\n    if (nums[mid] === target) return mid;\n    if (nums[mid] < target) left = mid + 1;\n    else right = mid;\n  }\n  return -1;\n}\n```\n\n## 关键点\n\n1. 先确定区间含义，再决定循环条件与更新方式\n2. 循环不变量：区间外一定不包含目标值\n3. 注意中点溢出：`left + ((right - left) >> 1)`"
+  }
+]

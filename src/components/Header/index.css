@@ -1,0 +1,158 @@
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  height: 64px;
+  padding: 0 16px;
+  background: #001529 !important;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12);
+}
+
+.header-inner {
+  max-width: 1400px;
+  height: 100%;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.brand {
+  flex-shrink: 0;
+  color: #ffffff;
+  font-size: 21px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  line-height: 64px;
+}
+
+.brand:hover {
+  color: #ffffff;
+}
+
+.header-menu {
+  flex: 1;
+  min-width: 0;
+  display: flex !important;
+  justify-content: center;
+  background: transparent !important;
+  border-bottom: none !important;
+}
+
+.header-menu .ant-menu-item {
+  padding-inline: 18px !important;
+}
+
+.header-actions {
+  margin-left: auto;
+  flex-shrink: 0;
+}
+
+.header-login {
+  color: rgba(255, 255, 255, 0.88) !important;
+  font-size: 14px;
+}
+
+.header-login:hover {
+  color: #ffffff !important;
+  background: rgba(255, 255, 255, 0.08) !important;
+}
+
+.header-menu-btn {
+  color: #ffffff !important;
+  font-size: 18px;
+}
+
+.theme-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.theme-icon {
+  color: rgba(255, 255, 255, 0.55);
+  font-size: 14px;
+}
+
+.theme-icon.active {
+  color: #faad14;
+}
+
+.user-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 2px 8px 2px 2px;
+  border: none;
+  border-radius: 20px;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.88);
+  cursor: pointer;
+  line-height: 1;
+  transition: background 0.2s;
+}
+
+.user-chip:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.user-chip-name {
+  max-width: 160px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 14px;
+}
+
+.drawer-theme {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 0 14px;
+  margin-bottom: 8px;
+  border-bottom: 1px solid var(--border-color);
+  color: var(--text-secondary);
+  font-size: 13px;
+}
+
+.drawer-theme .theme-icon {
+  color: var(--text-tertiary);
+}
+
+.drawer-theme .theme-icon.active {
+  color: #faad14;
+}
+
+.drawer-user {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border-color);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.drawer-user-name {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-color);
+}
+
+@media (max-width: 768px) {
+  .site-header {
+    padding: 0 10px;
+  }
+
+  .header-inner {
+    gap: 8px;
+  }
+
+  .brand {
+    font-size: 18px;
+  }
+
+  .user-chip-name {
+    max-width: 110px;
+    font-size: 13px;
+  }
+}
